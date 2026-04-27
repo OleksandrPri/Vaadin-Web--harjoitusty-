@@ -1,0 +1,10 @@
+package fi.harjoitustyo.studyhub.repository;
+
+import fi.harjoitustyo.studyhub.domain.HistoryEvent;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface HistoryEventRepository extends JpaRepository<HistoryEvent, Long> {
+    List<HistoryEvent> findTop100ByOrderByHappenedAtDesc();
+}

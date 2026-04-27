@@ -1,0 +1,18 @@
+.customer-view vaadin-grid {
+  border: 1px solid rgba(23, 32, 42, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.customer-view vaadin-text-field,
+.customer-view vaadin-email-field,
+.customer-view vaadin-combo-box {
+  max-width: 280px;
+}
+
+.customer-view .toolbar {
+  background: #f3f8f8;
+  border: 1px solid rgba(37, 111, 122, 0.16);
+  border-radius: 8px;
+  padding: 0.75rem;
+}

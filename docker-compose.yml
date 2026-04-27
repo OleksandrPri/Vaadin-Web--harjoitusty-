@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: harjoitustyo
+      POSTGRES_USER: harjoitustyo
+      POSTGRES_PASSWORD: harjoitustyo
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  app:
+    build: .
+    depends_on:
+      - db
+      - mailhog
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/harjoitustyo
+      SPRING_DATASOURCE_USERNAME: harjoitustyo
+      SPRING_DATASOURCE_PASSWORD: harjoitustyo
+      SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      APP_ADMIN_EMAIL: admin@example.com
+      VAADIN_PRODUCTION_MODE: "true"
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  postgres-data:
+  uploads:
